@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sermon Quote Cards — free quote cards for church media teams</title>
+<meta name="description" content="Turn a sermon quote into a downloadable social media card. Free, offline, no sign-up.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>Sermon Quote Cards</h1>
+  <p class="tagline">Turn one strong line from Sunday's message into a clean, ready-to-post card. Free, works offline, no sign-up.</p>
+</header>
+
+<main class="layout">
+  <section class="panel" aria-labelledby="editor-heading">
+    <h2 id="editor-heading">Your quote</h2>
+    <form id="editor" autocomplete="off">
+      <div class="field">
+        <label for="quote">Quote</label>
+        <textarea id="quote" name="quote" rows="4" maxlength="400">Faith is not waiting for the storm to pass. Faith is trusting God while the rain is still falling.</textarea>
+        <p class="hint"><span id="quote-count">0</span>/400 characters. Shorter quotes read better on a card.</p>
+      </div>
+
+      <div class="field">
+        <label for="speaker">Speaker</label>
+        <input id="speaker" name="speaker" type="text" maxlength="60" value="Pastor Example">
+      </div>
+
+      <div class="field">
+        <label for="sermon">Sermon title</label>
+        <input id="sermon" name="sermon" type="text" maxlength="80" value="Trusting God in the Storm">
+      </div>
+
+      <div class="field">
+        <label for="church">Church name</label>
+        <input id="church" name="church" type="text" maxlength="60" value="Example Church">
+      </div>
+
+      <div class="field">
+        <label for="scripture">Scripture reference <span class="optional">(optional)</span></label>
+        <input id="scripture" name="scripture" type="text" maxlength="60" value="Psalm 46:1">
+      </div>
+
+      <fieldset class="field">
+        <legend>Theme</legend>
+        <div class="choices" id="theme-choices">
+          <label><input type="radio" name="theme" value="green" checked> Deep green</label>
+          <label><input type="radio" name="theme" value="cream"> Warm cream</label>
+          <label><input type="radio" name="theme" value="dark"> Dark</label>
+          <label><input type="radio" name="theme" value="light"> Light</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>Size</legend>
+        <div class="choices" id="size-choices">
+          <label><input type="radio" name="size" value="square" checked> Square 1080 × 1080</label>
+          <label><input type="radio" name="size" value="portrait"> Portrait 1080 × 1350</label>
+        </div>
+      </fieldset>
+    </form>
+
+    <div class="actions">
+      <button type="button" id="download" class="primary">Download PNG</button>
+      <button type="button" id="reset">Reset example</button>
+    </div>
+    <p class="hint" id="download-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel preview-panel" aria-labelledby="preview-heading">
+    <h2 id="preview-heading">Preview</h2>
+    <div class="canvas-wrap">
+      <canvas id="card" width="1080" height="1080" role="img" aria-label="Preview of your sermon quote card"></canvas>
+    </div>
+
+    <h2 id="caption-heading">Ready-to-post caption</h2>
+    <label class="visually-hidden" for="caption">Generated caption</label>
+    <textarea id="caption" rows="7" readonly></textarea>
+    <div class="actions">
+      <button type="button" id="copy-caption" class="primary">Copy caption</button>
+    </div>
+    <p class="hint" id="copy-status" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Built for church media teams, especially small teams doing a lot with little. Open source under the MIT licence — use it, share it, improve it.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
